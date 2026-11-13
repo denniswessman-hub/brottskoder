@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122b36">
+  <meta name="description" content="Sök brottsnamn eller brottskod i Brås Klassificering av brott, version 14.1. För iPhone och Android, även offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Brottskoder">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Brottskoder · Sök brott eller kod</title>
+</head>
+<body>
+<a class="skip-link" href="#search">Till sökningen</a>
+<svg aria-hidden="true" class="svg-library" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></symbol>
+</defs></svg>
+<header class="masthead">
+  <div class="header-inner">
+    <a href="./" class="brand" aria-label="Brottskoder, startsida"><span class="brand-icon" aria-hidden="true">§</span><span>Brottskoder<span class="brand-sub">ETT SÖKBART UPPSLAGSVERK</span></span></a>
+    <div class="edition">BRÅ <span>·</span> VERSION 14.1</div>
+  </div>
+</header>
+<main class="shell">
+  <section id="search-view" aria-labelledby="main-title">
+    <div class="intro"><div><p class="eyebrow" id="view-label">FRÅN BROTTSNAMN TILL BROTTSKOD</p><h1 id="main-title">Rätt kod. <span>Direkt.</span></h1><p class="intro-text" id="intro-text">Sök på ett brott eller en kod. Hitta hela beskrivningen.</p></div><span class="record-total"><strong id="total">—</strong> poster i registret</span></div>
+    <div class="search-panel">
+      <label for="search" class="sr-only">Sök brott eller brottskod</label>
+      <div class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Brott eller kod, t.ex. misshandel eller 9301" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="clear" class="icon-button" aria-label="Rensa sökningen" hidden><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="search-tools"><div class="quick-search" aria-label="Sökexempel"><span>Prova:</span><button data-query="misshandel">Misshandel</button><button data-query="stöld">Stöld</button><button data-query="narkotika">Narkotika</button><button data-query="rattfylleri">Rattfylleri</button></div><div class="filter"><label for="category" class="sr-only">Filtrera kategori</label><select id="category"><option value="">Alla kategorier</option></select></div></div>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading">NÄRA TILL HANDS</div>
+        <button class="side-link" id="side-saved"><svg class="icon"><use href="#i-bookmark"/></svg><span>Dina sparade koder</span><span id="saved-count">0</span></button>
+        <div class="source-card"><div class="source-mark">Brå</div><h2>Klassificering av brott</h2><p>Version 14.1 · Rapport 2026:18</p><p>Brottens lydelser och koder från rapportens nummerregister.</p><a href="./bra-2026-18-v14.1.pdf" target="_blank" rel="noopener">Öppna rapporten <svg class="icon small"><use href="#i-external"/></svg></a></div>
+        <p class="sidebar-note">En kod kan bero på till exempel ålder, relation och brottsplats. Öppna en träff för att läsa hela lydelsen och källan.</p>
+      </aside>
+      <div class="results-area"><div class="results-heading"><h2 id="results-title" role="status" aria-live="polite">Läser in brottskoder…</h2><span id="sort-label">KODORDNING</span></div><div id="results" class="results"></div><button id="more" class="more-button" hidden>Visa fler träffar</button></div>
+    </div>
+  </section>
+  <section id="about-view" hidden aria-labelledby="about-title">
+    <p class="eyebrow">ALLT DU BEHÖVER VETA</p><h1 id="about-title">Om appen</h1>
+    <div class="about-grid">
+      <article class="about-card"><h2>På din hemskärm</h2><p>Brottskoder är en webbapp för iPhone, Samsung och andra Android-telefoner.</p><h3>iPhone · Safari</h3><p>Öppna appens länk i Safari. Tryck på <strong>Dela</strong> och välj <strong>Lägg till på hemskärmen</strong>. Välj Öppna som webbapp om alternativet visas.</p><h3>Samsung · Chrome</h3><p>Tryck på menyn <strong>⋮</strong> och välj <strong>Lägg till på startskärmen</strong> eller <strong>Installera app</strong>. I Samsung Internet används menyn <strong>☰</strong> och Lägg till sida på → Hemskärm.</p><button id="install" class="primary-button" hidden>Installera appen</button></article>
+      <article class="about-card"><h2>Fungerar även offline</h2><p>Appen, registret och rapporten sparas på enheten efter första öppningen. Vänta tills statusen visar <strong>Redo offline</strong>. Sparade koder finns bara på den här enheten.</p><p id="offline-detail" role="status">Kontrollerar offlinestöd…</p><button id="update" class="secondary-button">Sök appuppdateringar</button><p id="update-status" role="status"></p><p class="muted small-text">Knappen söker efter en ny publicerad appversion. Den hämtar inte automatiskt nya rapporter från Brå. Webbläsaren kan rensa sparade data om lagringsutrymmet är lågt.</p></article>
+      <article class="about-card"><h2>Källa och omfattning</h2><p><strong>Brå: Klassificering av brott, v. 14.1</strong><br>Rapport 2026:18 · publicerad 1 juli 2026.</p><p>953 poster, inklusive rapportens händelsekoder som inte avser brott. Källversion kontrollerad 13 november 2026. Varje träff länkar till brottstabellen och nummerregistret.</p><p>Ett fristående sökstöd. Appen är inte utgiven av Brå eller Polismyndigheten. Kontrollera alltid kodens villkor i rapporten.</p><a href="https://bra.se/rapporter/arkiv/2026-07-01-klassificering-av-brott" target="_blank" rel="noopener">Rapportens sida hos Brå ↗</a></article>
+      <article class="about-card"><h2>En avvikelse i källan</h2><p>På rapportens s. 104 anges <strong>0994</strong> för människoexploatering av vuxen för tvångsarbete. Brottstabellen på s. 16 anger <strong>0494</strong>.</p><p>Appen följer tabellens <strong>0494</strong> och visar en anmärkning på träffen. Koden 0994 behålls för övrigt bedrägeri enligt s. 55 och 108. Övriga lydelser följer nummerregistret; radbrytningar har fogats samman.</p><a href="https://github.com/denniswessman-hub/brottskoder" target="_blank" rel="noopener">Källkod och dokumentation på GitHub ↗</a></article>
+    </div>
+  </section>
+  <footer class="page-footer"><span>Underlag: Brå · 2026:18 · v14.1</span><span id="connection" role="status"><span class="status-dot"></span>Förbereder offline</span></footer>
+</main>
+<nav class="bottom-nav" aria-label="Huvudnavigation"><button data-view="search" aria-current="page"><svg class="icon"><use href="#i-search"/></svg><span>Sök</span></button><button data-view="saved"><svg class="icon"><use href="#i-bookmark"/></svg><span>Sparade <span id="nav-count"></span></span></button><button data-view="about"><svg class="icon"><use href="#i-info"/></svg><span>Om appen</span></button></nav>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">BROTT­SKOD</span><button id="close-detail" class="icon-button" aria-label="Stäng detaljer"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="detail-content"></div></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<noscript><div class="noscript">Aktivera JavaScript för att söka. Du kan även <a href="./bra-2026-18-v14.1.pdf">läsa rapporten som PDF</a>.</div></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
