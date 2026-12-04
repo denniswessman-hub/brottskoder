@@ -6,7 +6,7 @@ const source=await readFile(new URL('./sw.js',import.meta.url),'utf8');
 function harness(){
  const handlers={};let deleted=[],assets=[],responses=new Map();
  const cache={addAll:async list=>{assets=list;},match:async(request)=>responses.get(typeof request==='string'?request:request.url)?.clone()};
- const context={URL,Response,Promise,Number,Math,String,caches:{open:async()=>cache,keys:async()=>['unrelated-app','brottskoder-old','brottskoder-v14.1-r4'],delete:async name=>deleted.push(name)},
+ const context={URL,Response,Promise,Number,Math,String,caches:{open:async()=>cache,keys:async()=>['unrelated-app','brottskoder-old','brottskoder-v14.1-r5'],delete:async name=>deleted.push(name)},
  fetch:async()=>{throw new Error('offline');},self:{location:{origin:'https://example.test'},registration:{scope:'https://example.test/brottskoder/'},clients:{claim:async()=>{}},skipWaiting(){},addEventListener:(name,fn)=>handlers[name]=fn}};
  vm.runInNewContext(source,context);
  return {handlers,responses,get assets(){return assets;},deleted};
