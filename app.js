@@ -14,11 +14,18 @@ try {
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
 function updateCounts(){ $('saved-count').textContent=favorites.size; $('nav-count').textContent=favorites.size?`(${favorites.size})`:''; }
 function toggleFavorite(code){
+  const active = document.activeElement;
   favorites.has(code)?favorites.delete(code):favorites.add(code);
   let persisted=true;
   try{localStorage.setItem(STORAGE,JSON.stringify([...favorites]));}catch{persisted=false;}
   updateCounts();render();
-  if($('detail').open && selectedCode===code) renderDetail(code);
+  if($('detail').open && selectedCode===code){
+    renderDetail(code);
+    if(active?.id==='save-detail') $('save-detail').focus();
+  }else if(active?.dataset.save===code){
+    const replacement = [...document.querySelectorAll('[data-save]')].find(button=>button.dataset.save===code);
+    (replacement ?? $('results').querySelector('[data-save], #reset-results'))?.focus();
+  }
   toast(persisted?(favorites.has(code)?'Koden har sparats':'Koden har tagits bort från sparade'):'Sparat för den här sessionen. Webbläsaren tillåter inte lagring.');
 }
 function render(){
@@ -30,7 +37,7 @@ function render(){
   $('results-title').textContent=`${matches.length.toLocaleString('sv-SE')} ${countLabel}${$('category').value?' · '+$('category').value:''}`;
   $('sort-label').textContent=query?'BÄSTA TRÄFF FÖRST':'KODORDNING';
   $('results').innerHTML=matches.slice(0,limit).map(record=>`<article class="result-card">
-    <button class="result-main" data-detail="${record.code}" aria-label="${esc(record.code+' · '+record.description)}">
+    <button class="result-main" data-detail="${record.code}">
       <span class="code-tag">${record.code}</span><span class="result-copy"><span class="result-title">${esc(record.description)}</span>
       <span class="result-meta"><span>${esc(record.category)}</span>${record.sourceNote?'<span class="warning">· Källanmärkning</span>':''}</span></span>
     </button><button class="result-save" data-save="${record.code}" aria-pressed="${favorites.has(record.code)}" aria-label="${favorites.has(record.code)?'Ta bort sparad kod':'Spara kod'} ${record.code}">${icon('bookmark')}</button>
@@ -71,7 +78,7 @@ function openDetail(code){renderDetail(code);$('detail').showModal();}
 async function loadData(){
   try{
     const response=await fetch('./codes.json');if(!response.ok)throw new Error('Data unavailable');
-    const data=await response.json();meta=data.meta;records=prepare(data.records);loaded=true;
+    const data=await response.json();meta=data.meta;records=prepare(data.records.filter(record=>typeof record.code==='string' && /^\d{4}$/.test(record.code)));loaded=true;
     $('total').textContent=records.length.toLocaleString('sv-SE');
     const categories=[...new Set(records.map(record=>record.category))].sort((a,b)=>a.localeCompare(b,'sv'));
     $('category').innerHTML='<option value="">Alla kategorier</option>'+categories.map(category=>`<option>${esc(category)}</option>`).join('');

@@ -1,4 +1,4 @@
-const CACHE='brottskoder-v14.1-r4';
+const CACHE='brottskoder-v14.1-r5';
 const PREFIX='brottskoder-';
 const ASSETS=['./','./index.html','./style.css','./app.js','./search.js','./codes.json',
   './manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png',
